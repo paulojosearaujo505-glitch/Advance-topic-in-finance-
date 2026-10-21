@@ -2,8 +2,7 @@
 
 **Author:** Paulo Jose Araujo
 
-Welcome to my quantitative finance portfolio. This repository contains reproducible code, data pipelines, and research memos replicating foundational papers in financial econometrics and asset pricing, aimed at demonstrating readiness for a PhD in Finance.
-
+Welcome to my quantitative finance portfolio. This repository contains reproducible code, data pipelines, and research memos replicating foundational papers in financial econometrics and asset pricing. 
 ## Projects
 
 | Project | Paper | Status |
