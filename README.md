@@ -7,7 +7,7 @@ Welcome to my quantitative finance portfolio. This repository contains reproduci
 
 | Project | Paper | Status |
 | :--- | :--- | :--- |
-| `01_fama_french_1993` | Fama & French (1993) - Common risk factors | 🚧 In Progress |
-| `02_ang_et_al_2006` | Ang et al. (2006) - Volatility and Expected Returns | ⏳ Planned |
+| `01_fama_french_1993` | Fama & French (1993) - Common risk factors | Complted |
+| `02_ang_et_al_2006` | Ang et al. (2006) - Volatility and Expected Returns | 🚧 in progress |
 | `03_schularick_taylor_2012` | Schularick & Taylor (2012) - Credit Booms Gone Bust | ⏳ Planned |
 | `04_extension_ivol_crypto` | Extension: Idiosyncratic Volatility in Crypto | ⏳ Planned |
