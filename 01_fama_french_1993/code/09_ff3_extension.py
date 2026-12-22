@@ -41,11 +41,18 @@ results_list = []
 for portfolio in excess_returns_df.columns:
     y = excess_returns_df[portfolio]
     model = sm.OLS(y, X).fit()
+    # Newey-West HAC standard errors with 6- and 12-month bandwidths.
+    hac6 = sm.OLS(y, X).fit(cov_type='HAC', cov_kwds={'maxlags': 6})
+    hac12 = sm.OLS(y, X).fit(cov_type='HAC', cov_kwds={'maxlags': 12})
     
     results_list.append({
         'Portfolio': portfolio,
         'Alpha': model.params['const'],
         'Alpha_tstat': model.tvalues['const'],
+        'Alpha_HAC6_tstat': hac6.tvalues['const'],
+        'Alpha_HAC6_pvalue': hac6.pvalues['const'],
+        'Alpha_HAC12_tstat': hac12.tvalues['const'],
+        'Alpha_HAC12_pvalue': hac12.pvalues['const'],
         'Beta_Mkt': model.params['Mkt-RF'],
         'Beta_SMB': model.params['SMB'],
         'Beta_HML': model.params['HML'],
