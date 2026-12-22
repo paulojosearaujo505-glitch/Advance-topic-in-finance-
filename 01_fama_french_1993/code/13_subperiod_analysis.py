@@ -48,10 +48,17 @@ for period_name, (start, end) in sub_periods.items():
     results_list = []
     for portfolio in y_period.columns:
         model = sm.OLS(y_period[portfolio], X_period).fit()
+        # Newey-West HAC standard errors with 6- and 12-month bandwidths.
+        hac6 = sm.OLS(y_period[portfolio], X_period).fit(cov_type='HAC', cov_kwds={'maxlags': 6})
+        hac12 = sm.OLS(y_period[portfolio], X_period).fit(cov_type='HAC', cov_kwds={'maxlags': 12})
         results_list.append({
             'Portfolio': portfolio,
             'Alpha': model.params['const'],
             'Alpha_tstat': model.tvalues['const'],
+            'Alpha_HAC6_tstat': hac6.tvalues['const'],
+            'Alpha_HAC6_pvalue': hac6.pvalues['const'],
+            'Alpha_HAC12_tstat': hac12.tvalues['const'],
+            'Alpha_HAC12_pvalue': hac12.pvalues['const'],
             'Beta_Mkt': model.params['Mkt-RF'],
             'Beta_SMB': model.params['SMB'],
             'Beta_HML': model.params['HML'],
@@ -77,6 +84,8 @@ for period_name, results_df in all_results.items():
     summary.loc[period_name, 'Avg Alpha'] = results_df['Alpha'].mean()
     summary.loc[period_name, 'Avg |Alpha|'] = results_df['Alpha'].abs().mean()
     summary.loc[period_name, 'Sig. Alphas (# of 25)'] = (results_df['Alpha_tstat'].abs() > 2).sum()
+    summary.loc[period_name, 'HAC6 Sig. Alphas (# of 25)'] = (results_df['Alpha_HAC6_pvalue'] < 0.05).sum()
+    summary.loc[period_name, 'HAC12 Sig. Alphas (# of 25)'] = (results_df['Alpha_HAC12_pvalue'] < 0.05).sum()
     summary.loc[period_name, 'Avg Beta_SMB'] = results_df['Beta_SMB'].mean()
     summary.loc[period_name, 'Avg Beta_HML'] = results_df['Beta_HML'].mean()
     summary.loc[period_name, 'Avg Adj_R_squared'] = results_df['Adj_R_squared'].mean()
