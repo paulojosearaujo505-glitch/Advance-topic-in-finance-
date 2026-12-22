@@ -12,6 +12,7 @@ import io
 import pandas as pd
 
 # --- Configuration ---
+SAMPLE_END_DATE = '2025-12-31'
 FF_FACTORS_URL = 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip'
 FF_PORTFOLIOS_URL = 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip'
 
@@ -53,6 +54,9 @@ def download_first_section(url, skiprows):
     df.index = pd.to_datetime(df.index, format='%Y%m')
     df.index.name = 'Date'
     df = df.astype(float) / 100
+
+    # Keep the research sample fixed through December 2025.
+    df = df.loc[:SAMPLE_END_DATE]
     
     return df
 
