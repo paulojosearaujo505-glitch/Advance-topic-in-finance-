@@ -12,8 +12,10 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
 # --- 1. Load the Data ---
+SAMPLE_END_DATE = '2025-12-31'
 factors_df = pd.read_csv('01_fama_french_1993/data/ff_factors.csv', index_col='Date', parse_dates=True)
 factors_df = factors_df.sort_index()
+factors_df = factors_df.loc[:SAMPLE_END_DATE]
 
 # --- 2. Calculate Cumulative Returns ---
 # Compound the monthly returns: (1 + r).cumprod() - 1
