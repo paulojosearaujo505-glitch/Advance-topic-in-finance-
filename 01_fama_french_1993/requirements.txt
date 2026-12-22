@@ -1,7 +1,6 @@
 # Tested interpreter: Python 3.14.2 (GitHub Codespaces).
 # Direct dependencies for the verified equity workflow documented in paper/research_memo.md.
 # Versions recorded from the successful Codespaces environment.
-# The separate FRED macroeconomic pipeline requires fredapi and an API key.
 pandas==3.1.2
 numpy==2.5.5
 scipy==1.18.1
