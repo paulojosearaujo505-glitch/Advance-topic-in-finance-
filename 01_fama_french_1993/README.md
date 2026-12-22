@@ -28,7 +28,7 @@ To deliberately refresh **both** input files from the live data source, use:
 python 01_fama_french_1993/code/run_asset_pricing.py --download
 ```
 
-The data downloader caps the sample at December 2025. Historical observations may nevertheless differ from the published memo when the provider revises data; the raw CSVs are excluded from Git. Re-running the workflow overwrites the generated analysis outputs in the `output/` directory. This workflow requires **no FRED API key**.
+The data downloader caps the sample at December 2025. Historical observations may nevertheless differ from the published memo when the provider revises data; the raw CSVs are excluded from Git. Re-running the workflow overwrites the generated analysis outputs in the `output/` directory. This workflow requires no API credentials.
 
 ## Output files
 
@@ -41,7 +41,3 @@ The data downloader caps the sample at December 2025. Historical observations ma
 - `block_bootstrap_results.csv`: bootstrap-calibrated joint inference.
 
 All paths above are relative to `01_fama_french_1993/output/`. See the research memo for interpretation and the individual-script commands. The tracked outputs reflect the verified Codespaces run, not a permanently frozen raw-data vintage.
-
-## Separate macroeconomic exercise (optional)
-
-The existing `code/run_full_pipeline.py` is a separate FRED macroeconomic exercise, not the equity reproduction pipeline. It requires the additional `fredapi` package and a `FRED_API_KEY` environment variable. It is not needed to reproduce the asset-pricing results.
