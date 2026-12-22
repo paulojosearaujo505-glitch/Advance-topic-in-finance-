@@ -1,0 +1,15 @@
+Sample,Hypothesis,HAC_lag,N_tests,Unadjusted_rejections,Holm_rejections
+CAPM | 1963-1991,Alpha = 0,6,25,10,3
+CAPM | 1963-1991,Alpha = 0,12,25,9,2
+FF3 | 1963-1991 (original subperiod),Alpha = 0,6,25,3,1
+FF3 | 1963-1991 (original subperiod),Alpha = 0,12,25,3,0
+FF3 | 1992-2025,Alpha = 0,6,25,6,1
+FF3 | 1992-2025,Alpha = 0,12,25,7,1
+FF3 | 1992-2007,Alpha = 0,6,25,7,1
+FF3 | 1992-2007,Alpha = 0,12,25,8,2
+FF3 | 2008-2025,Alpha = 0,6,25,2,0
+FF3 | 2008-2025,Alpha = 0,12,25,2,0
+FF3 | 1992 structural break,All loading shifts = 0,6,25,13,6
+FF3 | 1992 structural break,Alpha shift = 0,6,25,1,0
+FF3 | 1992 structural break,All loading shifts = 0,12,25,11,6
+FF3 | 1992 structural break,Alpha shift = 0,12,25,0,0
