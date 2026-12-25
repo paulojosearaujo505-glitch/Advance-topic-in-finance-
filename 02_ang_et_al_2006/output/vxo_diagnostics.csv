@@ -1,0 +1,9 @@
+Statistic,Replication,Paper,Difference
+Change observations,3786.0,,
+Lag-1 autocorrelation (change),-0.075165774040808,-0.0001,-0.075065774040808
+Lag-1 autocorrelation (level),0.9429500274583291,0.94,0.002950027458329174
+Level observations,3787.0,,
+Mean change (points),0.003211833069202323,,
+Mean level (points),20.517879588064428,20.5,0.01787958806442802
+SD change (points),2.6500094436216606,2.65,9.443621660665258e-06
+SD level (points),7.845019699924664,7.85,-0.004980300075335897
